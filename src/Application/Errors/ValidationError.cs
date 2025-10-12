@@ -1,6 +1,6 @@
 ﻿using FluentResults;
 
-namespace ClaudeTools.Application.ResultErrors;
+namespace AITools.Application.ResultErrors;
 
 public class ValidationError(string propertyName, IEnumerable<string> errorMessages) : Error()
 {

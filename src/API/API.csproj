@@ -4,7 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-	  <RootNamespace>ClaudeTools.API</RootNamespace>
+	  <RootNamespace>AITools.API</RootNamespace>
 	  <UserSecretsId>d3a50152-164a-4123-a9e3-5e3742078cb4</UserSecretsId>
   </PropertyGroup>
 
@@ -36,10 +36,6 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>ResponseMessages.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\" />
   </ItemGroup>
 
 </Project>

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ClaudeTools.API.Resources {
+namespace AITools.API.Resources {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace ClaudeTools.API.Resources {
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ClaudeTools.API.Resources.ResponseMessages", typeof(ResponseMessages).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("AITools.API.Resources.ResponseMessages", typeof(ResponseMessages).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

@@ -4,7 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-	  <RootNamespace>ClaudeTools.Domain</RootNamespace>
+	  <RootNamespace>AITools.Domain</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

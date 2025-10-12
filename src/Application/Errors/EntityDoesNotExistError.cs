@@ -1,5 +1,5 @@
 ﻿using FluentResults;
 
-namespace ClaudeTools.Application.ResultErrors;
+namespace AITools.Application.ResultErrors;
 
 public class EntityDoesNotExistError() : Error() { }

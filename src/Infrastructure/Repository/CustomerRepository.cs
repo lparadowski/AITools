@@ -1,8 +1,8 @@
-﻿using ClaudeTools.Application.Interfaces;
-using ClaudeTools.Domain.Entities;
+﻿using AITools.Application.Interfaces;
+using AITools.Domain.Entities;
 using MongoDB.Driver;
 
-namespace ClaudeTools.Infrastructure.Repository;
+namespace AITools.Infrastructure.Repository;
 
 internal sealed class CustomerRepository(IMongoDatabase database) : ICustomerRepository
 {
@@ -24,9 +24,25 @@ internal sealed class CustomerRepository(IMongoDatabase database) : ICustomerRep
         return customer;
     }
 
+    public async Task<Customer?> UpdateAsync(string id, Customer customer, CancellationToken cancellationToken)
+    {
+        customer.Id = id;
+        var result = await _customers.ReplaceOneAsync(c => c.Id == id, customer, cancellationToken: cancellationToken);
+        return result.ModifiedCount > 0 ? customer : null;
+    }
+
     public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken)
     {
         var result = await _customers.DeleteOneAsync(c => c.Id == id, cancellationToken);
         return result.DeletedCount > 0;
+    }
+
+    public async Task<Customer?> GetByNameAsync(string firstName, string lastName)
+    {
+        var filter = Builders<Customer>.Filter.And(
+            Builders<Customer>.Filter.Eq(c => c.FirstName, firstName),
+            Builders<Customer>.Filter.Eq(c => c.LastName, lastName)
+        );
+        return await _customers.Find(filter).FirstOrDefaultAsync();
     }
 }
