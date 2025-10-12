@@ -1,4 +1,4 @@
-﻿namespace ClaudeTools.API;
+﻿namespace AITools.API;
 
 /// <summary>
 /// Versions.

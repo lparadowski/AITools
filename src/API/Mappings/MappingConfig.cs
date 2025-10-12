@@ -1,9 +1,9 @@
-using ClaudeTools.API.Requests;
-using ClaudeTools.API.Response;
-using ClaudeTools.Domain.Entities;
+using AITools.API.Requests;
+using AITools.API.Response;
+using AITools.Domain.Entities;
 using Mapster;
 
-namespace ClaudeTools.API.Mappings;
+namespace AITools.API.Mappings;
 
 public class MappingConfig : IRegister
 {

@@ -1,15 +1,15 @@
-﻿using Asp.Versioning;
-using ClaudeTools.API.Extensions;
-using ClaudeTools.API.Requests;
-using ClaudeTools.API.Response;
-using ClaudeTools.Application.Services;
-using ClaudeTools.Domain.Entities;
+﻿using AITools.API.Extensions;
+using AITools.API.Requests;
+using AITools.API.Response;
+using AITools.Application.Services;
+using AITools.Domain.Entities;
+using Asp.Versioning;
 using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ClaudeTools.API.Controllers;
+namespace AITools.API.Controllers;
 
 [ApiController]
 [ApiVersion(Versions.V1)]

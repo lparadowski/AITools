@@ -1,7 +1,7 @@
 ﻿using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
-namespace ClaudeTools.Domain.Entities;
+namespace AITools.Domain.Entities;
 
 public class Customer
 {
@@ -15,4 +15,5 @@ public class Customer
     public required string PhoneNumber { get; set; }
 
     public DateTime? DateOfBirth { get; set; }
+    public string DisplayName => $"{FirstName} {LastName}";
 }
