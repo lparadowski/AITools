@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace AITools.Application.Services.Claude;
 
-public abstract class ClaudeService(AnthropicClient anthropicClient, IServiceProvider serviceProvider, IConversationCacheService conversationCache) : IAIService
+public abstract class ClaudeService(IAnthropicMessageService anthropicService, IServiceProvider serviceProvider, IConversationCacheService conversationCache) : IAIService
 {
     public abstract string SystemPrompt { get; }
     public abstract string AnthropicModel { get; }
@@ -118,7 +118,7 @@ public abstract class ClaudeService(AnthropicClient anthropicClient, IServicePro
                     },
             };
 
-            var response = await anthropicClient.Messages.GetClaudeMessageAsync(parameters);
+            var response = await anthropicService.GetClaudeMessageAsync(parameters);
 
             var price = LogCacheUsage(response);
             await AddCostToConversationAsync(conversationId.Value, price);
@@ -189,7 +189,7 @@ public abstract class ClaudeService(AnthropicClient anthropicClient, IServicePro
                     },
                 };
 
-                var followUpResponse = await anthropicClient.Messages.GetClaudeMessageAsync(followUpParameters);
+                var followUpResponse = await anthropicService.GetClaudeMessageAsync(followUpParameters);
                 var followUpPrice = LogCacheUsage(followUpResponse);
                 await AddCostToConversationAsync(conversationId.Value, followUpPrice);
 

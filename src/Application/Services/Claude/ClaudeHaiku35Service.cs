@@ -1,15 +1,14 @@
 ﻿using AITools.Application.Helpers;
 using AITools.Application.Interfaces;
-using Anthropic.SDK;
 using Anthropic.SDK.Constants;
 using Anthropic.SDK.Messaging;
 
 namespace AITools.Application.Services.Claude;
 
-public class ClaudeHaiku35Service : ClaudeService, IAIService
+public class ClaudeHaiku35Service : ClaudeService
 {
-    public ClaudeHaiku35Service(AnthropicClient anthropicClient, IServiceProvider serviceProvider, IConversationCacheService cache)
-        : base(anthropicClient, serviceProvider, cache)
+    public ClaudeHaiku35Service(IAnthropicMessageService anthropicService, IServiceProvider serviceProvider, IConversationCacheService cache)
+        : base(anthropicService, serviceProvider, cache)
     {
     }
 
