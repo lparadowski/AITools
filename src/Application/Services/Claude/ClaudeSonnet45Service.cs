@@ -1,15 +1,14 @@
 ﻿using AITools.Application.Helpers;
 using AITools.Application.Interfaces;
-using Anthropic.SDK;
 using Anthropic.SDK.Constants;
 using Anthropic.SDK.Messaging;
 
 namespace AITools.Application.Services.Claude;
 
-public class ClaudeSonnet45Service : ClaudeService, IAIService
+public class ClaudeSonnet45Service : ClaudeService
 {
-    public ClaudeSonnet45Service(AnthropicClient anthropicClient, IServiceProvider serviceProvider, IConversationCacheService cache)
-        : base(anthropicClient, serviceProvider, cache)
+    public ClaudeSonnet45Service(IAnthropicMessageService anthropicService, IServiceProvider serviceProvider, IConversationCacheService cache)
+        : base(anthropicService, serviceProvider, cache)
     {
     }
 

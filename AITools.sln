@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "src\Domain\Domain
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "src\Infrastructure\Infrastructure.csproj", "{79F38218-C8DC-427D-9C72-E39AEE2AD4F6}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApplicationTests", "tests\ApplicationTests\ApplicationTests.csproj", "{EEE2C277-4B3B-40D5-B0E6-0000CF0146E6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,9 +37,16 @@ Global
 		{79F38218-C8DC-427D-9C72-E39AEE2AD4F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{79F38218-C8DC-427D-9C72-E39AEE2AD4F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{79F38218-C8DC-427D-9C72-E39AEE2AD4F6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEE2C277-4B3B-40D5-B0E6-0000CF0146E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEE2C277-4B3B-40D5-B0E6-0000CF0146E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEE2C277-4B3B-40D5-B0E6-0000CF0146E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEE2C277-4B3B-40D5-B0E6-0000CF0146E6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{EEE2C277-4B3B-40D5-B0E6-0000CF0146E6} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {47A16D4A-F0F1-402D-8217-F915ADDBB1A0}

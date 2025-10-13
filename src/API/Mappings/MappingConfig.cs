@@ -1,5 +1,8 @@
 using AITools.API.Requests;
 using AITools.API.Response;
+using AITools.API.Response.Enum;
+using AITools.Application.Model;
+using AITools.Application.Model.Enums;
 using AITools.Domain.Entities;
 using Mapster;
 
@@ -11,5 +14,7 @@ public class MappingConfig : IRegister
     {
         config.NewConfig<Customer, CustomerResponse>();
         config.NewConfig<CustomerRequest, Customer>();
+        config.NewConfig<AIMessage, MessageResponse>();
+        config.NewConfig<IntentType, IntentTypeResponse>();
     }
 }

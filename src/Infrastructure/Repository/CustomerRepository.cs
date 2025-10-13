@@ -40,8 +40,8 @@ internal sealed class CustomerRepository(IMongoDatabase database) : ICustomerRep
     public async Task<Customer?> GetByNameAsync(string firstName, string lastName)
     {
         var filter = Builders<Customer>.Filter.And(
-            Builders<Customer>.Filter.Eq(c => c.FirstName, firstName),
-            Builders<Customer>.Filter.Eq(c => c.LastName, lastName)
+            Builders<Customer>.Filter.Regex(c => c.FirstName, new MongoDB.Bson.BsonRegularExpression($"^{firstName}$", "i")),
+            Builders<Customer>.Filter.Regex(c => c.LastName, new MongoDB.Bson.BsonRegularExpression($"^{lastName}$", "i"))
         );
         return await _customers.Find(filter).FirstOrDefaultAsync();
     }

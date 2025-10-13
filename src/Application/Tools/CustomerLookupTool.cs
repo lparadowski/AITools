@@ -46,8 +46,7 @@ public class CustomerLookupTool(ICustomerService customerService)
                 return new ToolResult
                 {
                     Message = message,
-                    IntentType = IntentType.CustomerNotFound,
-                    CustomerName = customerName
+                    IntentType = IntentType.CustomerNotFound
                 };
             }
 
@@ -55,7 +54,6 @@ public class CustomerLookupTool(ICustomerService customerService)
             {
                 Message = $"Found customer: {customer.DisplayName} ({customer.Email})",
                 IntentType = IntentType.CustomerFound,
-                CustomerName = customer.DisplayName,
                 Customer = customer
             };
         }

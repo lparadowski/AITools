@@ -1,6 +1,7 @@
 ﻿using AITools.Application.Interfaces;
 using AITools.Infrastructure.Cache;
 using AITools.Infrastructure.Repository;
+using AITools.Infrastructure.Services;
 using AITools.Infrastructure.Settings;
 using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Driver;
@@ -29,6 +30,8 @@ public static class ServiceCollectionExtensions
 			var databaseName = infrastructureSettings.DatabaseName;
 			return client.GetDatabase(databaseName);
 		});
+
+		services.AddSingleton<IAnthropicMessageService, AnthropicMessageService>();
 
 		return services;
 	}

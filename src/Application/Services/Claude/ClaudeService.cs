@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace AITools.Application.Services.Claude;
 
-public abstract class ClaudeService(AnthropicClient anthropicClient, IServiceProvider serviceProvider, IConversationCacheService conversationCache) : IAIService
+public abstract class ClaudeService(IAnthropicMessageService anthropicService, IServiceProvider serviceProvider, IConversationCacheService conversationCache) : IAIService
 {
     public abstract string SystemPrompt { get; }
     public abstract string AnthropicModel { get; }
@@ -118,7 +118,7 @@ public abstract class ClaudeService(AnthropicClient anthropicClient, IServicePro
                     },
             };
 
-            var response = await anthropicClient.Messages.GetClaudeMessageAsync(parameters);
+            var response = await anthropicService.GetClaudeMessageAsync(parameters);
 
             var price = LogCacheUsage(response);
             await AddCostToConversationAsync(conversationId.Value, price);
@@ -130,7 +130,7 @@ public abstract class ClaudeService(AnthropicClient anthropicClient, IServicePro
             if (response.ToolCalls.Any())
             {
                 // Process tool calls and check if any are final actions
-                ToolResult finalResult = null;
+                ToolResult finalResult = null!;
 
                 foreach (var toolCall in response.ToolCalls)
                 {
@@ -138,6 +138,11 @@ public abstract class ClaudeService(AnthropicClient anthropicClient, IServicePro
                     conversation.Add(new Message(toolCall, toolResultJson));
 
                     var toolResult = JsonSerializer.Deserialize<ToolResult>(toolResultJson);
+
+                    if (toolResult == null)
+                    {
+                        continue;
+                    }
 
                     // Check if this is a final action
                     if (toolResult.IntentType == IntentType.CreateCustomer ||
@@ -184,7 +189,7 @@ public abstract class ClaudeService(AnthropicClient anthropicClient, IServicePro
                     },
                 };
 
-                var followUpResponse = await anthropicClient.Messages.GetClaudeMessageAsync(followUpParameters);
+                var followUpResponse = await anthropicService.GetClaudeMessageAsync(followUpParameters);
                 var followUpPrice = LogCacheUsage(followUpResponse);
                 await AddCostToConversationAsync(conversationId.Value, followUpPrice);
 
@@ -194,17 +199,35 @@ public abstract class ClaudeService(AnthropicClient anthropicClient, IServicePro
                 totalCost = await GetConversationTotalCostAsync(conversationId.Value);
                 var aiResponse = $"{followUpResponse.Message}\n\n💰 Total conversation cost: ${totalCost:F6}";
 
-                return Result.Ok(new AIMessage { Text = aiResponse, ConversationId = conversationId });
+                return Result.Ok(new AIMessage
+                {
+                    Text = aiResponse,
+                    ConversationId = conversationId,
+                    IntentType = IntentType.None,
+                    Timestamp = DateTime.UtcNow
+                });
             }
 
             var cost = await GetConversationTotalCostAsync(conversationId.Value);
             var normalResponse = $"{response.Message}\n\n💰 Total conversation cost: ${cost:F6}";
 
-            return new AIMessage { Text = normalResponse, ConversationId = conversationId };
+            return new AIMessage
+            {
+                Text = normalResponse,
+                ConversationId = conversationId,
+                IntentType = IntentType.None,
+                Timestamp = DateTime.UtcNow
+            };
         }
         catch (Exception ex)
         {
-            return new AIMessage { Text = $"I encountered an error: {ex.Message}", ConversationId = conversationId };
+            return new AIMessage
+            {
+                Text = $"I encountered an error: {ex.Message}",
+                ConversationId = conversationId,
+                IntentType = IntentType.None,
+                Timestamp = DateTime.UtcNow
+            };
         }
     }
 
