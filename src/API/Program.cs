@@ -64,7 +64,8 @@ public class Program
 
 		builder.Services.ConfigureHttpJsonOptions(options =>
 		{
-			options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
+			// Don't convert enums to strings - keep as numbers for TypeScript compatibility
+			// options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
 			options.SerializerOptions.PropertyNameCaseInsensitive = true;
 		});
 
