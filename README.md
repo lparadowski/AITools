@@ -1,6 +1,6 @@
 # AI Tools - Conversational Customer Management System
 
-A demonstration project showcasing AI-powered natural language customer management using Claude AI with tool use capabilities.
+A demonstration project showcasing AI-powered natural language customer management using Claude AI with tool use capabilities. See the [companion UI application](https://github.com/lparadowski/ai-tools-ui) for the frontend interface.
 
 ## Overview
 
@@ -150,6 +150,15 @@ The AI service:
 - **MongoDB** - Document database for customer storage
 - **xUnit + NSubstitute + FluentAssertions** - Testing stack
 - **Clean Architecture** - Maintainable, testable code structure
+
+## Companion UI Application
+
+A modern Angular 20 web interface is available at [ai-tools-ui](https://github.com/lparadowski/ai-tools-ui), providing:
+- Conversational chat interface with Claude AI
+- Customer browsing and management
+- Real-time AI interaction with message bubbles
+- Model selection (Claude 3.5 Haiku / Sonnet 4.5)
+- Responsive Material Design UI
 
 ## Testing
 
