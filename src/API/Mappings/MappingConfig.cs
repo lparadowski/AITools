@@ -16,5 +16,7 @@ public class MappingConfig : IRegister
         config.NewConfig<CustomerRequest, Customer>();
         config.NewConfig<AIMessage, MessageResponse>();
         config.NewConfig<IntentType, IntentTypeResponse>();
+        config.NewConfig<Invoice, InvoiceResponse>();
+        config.NewConfig<InvoiceRequest, Invoice>();
     }
 }

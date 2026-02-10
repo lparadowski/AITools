@@ -1,4 +1,4 @@
-﻿using AITools.Application.Interfaces;
+using AITools.Application.Interfaces;
 using AITools.Infrastructure.Cache;
 using AITools.Infrastructure.Repository;
 using AITools.Infrastructure.Services;
@@ -17,6 +17,7 @@ public static class ServiceCollectionExtensions
 
 		services.AddSingleton(infrastructureSettings);
 		services.AddScoped<ICustomerRepository, CustomerRepository>();
+		services.AddScoped<IInvoiceRepository, InvoiceRepository>();
 		services.AddScoped<IConversationCacheService, ConversationCacheService>();
 
 		services.AddSingleton<IMongoClient>(provider =>
